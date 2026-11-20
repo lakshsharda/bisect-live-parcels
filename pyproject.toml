@@ -1,0 +1,12 @@
+[project]
+name = "parcelkit"
+version = "0.1.0"
+description = "Small parcel-shipping quote library (zones, billable weight, rates) used as a live demo target for AI Git-Bisect."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
