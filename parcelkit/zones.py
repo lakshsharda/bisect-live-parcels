@@ -10,3 +10,10 @@ def zone_for(distance_km: float) -> int:
         if distance_km <= limit:
             return i + 1
     return len(ZONE_LIMITS_KM) + 1
+
+
+ZONE_NAMES = {1: "Local", 2: "Regional", 3: "National", 4: "Long haul", 5: "Remote"}
+
+
+def zone_name(zone: int) -> str:
+    return ZONE_NAMES[zone]

@@ -23,3 +23,9 @@ def test_far_away_is_the_last_zone():
 def test_negative_distance_is_rejected():
     with pytest.raises(ValueError):
         zone_for(-1)
+
+
+def test_zone_name():
+    from parcelkit.zones import zone_name
+
+    assert zone_name(3) == "National"
