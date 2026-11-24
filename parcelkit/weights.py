@@ -2,8 +2,11 @@
 import math
 
 
+VOLUMETRIC_DIVISOR = 5000  # cm3 per kg, the usual courier convention
+
+
 def volumetric_kg(length_cm: float, width_cm: float, height_cm: float) -> float:
-    return length_cm * width_cm * height_cm / 5000
+    return length_cm * width_cm * height_cm / VOLUMETRIC_DIVISOR
 
 
 def billable_kg(actual_kg: float, length_cm: float, width_cm: float, height_cm: float) -> float:
