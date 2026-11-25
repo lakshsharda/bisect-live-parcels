@@ -17,3 +17,8 @@ ZONE_NAMES = {1: "Local", 2: "Regional", 3: "National", 4: "Long haul", 5: "Remo
 
 def zone_name(zone: int) -> str:
     return ZONE_NAMES[zone]
+
+
+def zones_covered(max_km: float) -> list[int]:
+    """Zones a courier with this range can serve."""
+    return [z for z in range(1, len(ZONE_LIMITS_KM) + 2) if z == 1 or ZONE_LIMITS_KM[z - 2] < max_km]

@@ -29,3 +29,9 @@ def test_zone_name():
     from parcelkit.zones import zone_name
 
     assert zone_name(3) == "National"
+
+
+def test_zones_covered():
+    from parcelkit.zones import zones_covered
+
+    assert zones_covered(300) == [1, 2, 3]
