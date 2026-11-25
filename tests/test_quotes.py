@@ -15,3 +15,7 @@ def test_quote_exactly_on_the_200_km_limit_is_zone_2():
 
 def test_quote_far_away():
     assert quote(BOX, 2500).days == 6
+
+
+def test_fragile_parcels_pay_a_surcharge():
+    assert quote(BOX, 35, fragile=True).price == 85

@@ -24,7 +24,11 @@ class Quote:
     days: int
 
 
-def quote(parcel: Parcel, distance_km: float) -> Quote:
+FRAGILE_SURCHARGE = 25
+
+
+def quote(parcel: Parcel, distance_km: float, fragile: bool = False) -> Quote:
     kg = billable_kg(parcel.weight_kg, parcel.length_cm, parcel.width_cm, parcel.height_cm)
     zone = zone_for(distance_km)
-    return Quote(zone, kg, price(distance_km, kg), DELIVERY_DAYS[zone])
+    extra = FRAGILE_SURCHARGE if fragile else 0
+    return Quote(zone, kg, price(distance_km, kg) + extra, DELIVERY_DAYS[zone])
