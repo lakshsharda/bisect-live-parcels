@@ -15,3 +15,7 @@ def test_price_on_the_zone_3_limit_uses_zone_3_rates():
 
 def test_far_price():
     assert price(2000, 1.5) == 232.5
+
+
+def test_heavy_parcel_price_scales_with_weight():
+    assert price(10, 20) == 240
