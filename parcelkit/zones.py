@@ -1,4 +1,5 @@
 """Delivery zones by road distance in km. Zone limits are inclusive: 50 km is still zone 1."""
+from bisect import bisect_right
 
 ZONE_LIMITS_KM = [50, 200, 600, 1500]  # upper limit of zones 1..4; anything farther is zone 5
 
@@ -6,10 +7,7 @@ ZONE_LIMITS_KM = [50, 200, 600, 1500]  # upper limit of zones 1..4; anything far
 def zone_for(distance_km: float) -> int:
     if distance_km < 0:
         raise ValueError("distance cannot be negative")
-    for i, limit in enumerate(ZONE_LIMITS_KM):
-        if distance_km <= limit:
-            return i + 1
-    return len(ZONE_LIMITS_KM) + 1
+    return bisect_right(ZONE_LIMITS_KM, distance_km) + 1
 
 
 ZONE_NAMES = {1: "Local", 2: "Regional", 3: "National", 4: "Long haul", 5: "Remote"}
