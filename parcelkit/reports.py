@@ -8,3 +8,7 @@ def manifest_line(label: str, q: Quote) -> str:
 
 def totals(quotes: list[Quote]) -> str:
     return f"{len(quotes)} parcels, Rs {sum(q.price for q in quotes):.2f}"
+
+
+def total_weight(quotes: list[Quote]) -> str:
+    return f"{sum(q.billable_kg for q in quotes):.1f} kg billable"

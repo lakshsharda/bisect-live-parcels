@@ -10,3 +10,9 @@ def test_manifest_line():
 
 def test_totals():
     assert totals([quote(BOX, 10), quote(BOX, 120)]) == "2 parcels, Rs 148.00"
+
+
+def test_total_weight():
+    from parcelkit.reports import total_weight
+
+    assert total_weight([quote(BOX, 10), quote(BOX, 120)]) == "4.0 kg billable"
